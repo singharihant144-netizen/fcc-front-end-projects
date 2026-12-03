@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>25 + 5 Clock</title>
+<style>body{margin:0;font-family:Arial,sans-serif;background:#1e555c;min-height:100vh;display:flex;align-items:center;justify-content:center;color:#fff;text-align:center}.box{width:500px;max-width:92vw}.controls{display:flex;justify-content:space-around;margin:20px 0}.controls button{background:none;border:none;color:#fff;font-size:28px;cursor:pointer}.timer{border:4px solid #13353a;border-radius:40px;padding:20px;margin:20px auto;width:260px}#time-left{font-size:48px}#start_stop,#reset{background:#13353a;color:#fff;border:none;padding:10px 20px;margin:5px;font-size:16px;cursor:pointer;border-radius:5px}</style>
+</head>
+<body>
+<div class="box"><h1>25 + 5 Clock</h1><div class="controls"><div><div id="break-label">Break Length</div><button id="break-decrement">-</button><span id="break-length">5</span><button id="break-increment">+</button></div><div><div id="session-label">Session Length</div><button id="session-decrement">-</button><span id="session-length">25</span><button id="session-increment">+</button></div></div><div class="timer"><div id="timer-label">Session</div><div id="time-left">25:00</div></div><button id="start_stop">Start</button><button id="reset">Reset</button><audio id="beep" preload="auto" src="https://raw.githubusercontent.com/freeCodeCamp/cdn/master/build/testable-projects-fcc/audio/BeepSound.wav"></audio></div>
+<script>
+var breakLen=5,sessionLen=25,timeLeft=1500,mode='Session',running=false,timerId=null;
+function fmt(t){var m=Math.floor(t/60),s=t%60;return (m<10?'0':'')+m+':'+(s<10?'0':'')+s;}
+function update(){document.getElementById('break-length').textContent=breakLen;document.getElementById('session-length').textContent=sessionLen;document.getElementById('timer-label').textContent=mode;document.getElementById('time-left').textContent=fmt(timeLeft);}
+function tick(){if(timeLeft===0){var a=document.getElementById('beep');if(a)a.play().catch(function(){});if(mode==='Session'){mode='Break';timeLeft=breakLen*60;}else{mode='Session';timeLeft=sessionLen*60;}}else{timeLeft--;}update();}
+document.getElementById('start_stop').addEventListener('click',function(){running=!running;this.textContent=running?'Pause':'Start';if(running){timerId=setInterval(tick,1000);}else{clearInterval(timerId);}});
+document.getElementById('reset').addEventListener('click',function(){clearInterval(timerId);running=false;document.getElementById('start_stop').textContent='Start';var a=document.getElementById('beep');if(a){a.pause();a.currentTime=0;}breakLen=5;sessionLen=25;mode='Session';timeLeft=1500;update();});
+function changeBreak(d){if(running)return;breakLen=Math.min(60,Math.max(1,breakLen+d));if(mode==='Break')timeLeft=breakLen*60;update();}
+function changeSession(d){if(running)return;sessionLen=Math.min(60,Math.max(1,sessionLen+d));if(mode==='Session')timeLeft=sessionLen*60;update();}
+document.getElementById('break-increment').addEventListener('click',function(){changeBreak(1);});
+document.getElementById('break-decrement').addEventListener('click',function(){changeBreak(-1);});
+document.getElementById('session-increment').addEventListener('click',function(){changeSession(1);});
+document.getElementById('session-decrement').addEventListener('click',function(){changeSession(-1);});
+update();
+</script>
+<script src="https://cdn.freecodecamp.org/testable-projects-fcc/v1/bundle.js"></script>
+</body>
+</html>
