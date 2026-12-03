@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JavaScript Calculator</title>
+<style>body{margin:0;font-family:Arial,sans-serif;background:#222;min-height:100vh;display:flex;align-items:center;justify-content:center}.calc{background:#111;padding:15px;border-radius:8px;width:340px}#display{background:#333;color:#fff;text-align:right;padding:15px;font-size:28px;min-height:34px;word-wrap:break-word}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:10px}button{padding:18px 0;font-size:18px;cursor:pointer;border:none;border-radius:4px;background:#666;color:#fff}button:hover{background:#888}#clear{grid-column:span 2;background:#a33}#equals{grid-column:span 2;background:#36c}#zero{grid-column:span 2}</style>
+<script crossorigin src="https://unpkg.com/react@17.0.2/umd/react.production.min.js"></script>
+<script crossorigin src="https://unpkg.com/react-dom@17.0.2/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel">
+function evaluate(expr){let s=expr;if(/[+\-*/]$/.test(s))s=s.slice(0,-1);if(/^[+*/]/.test(s))s=s.slice(1);const tokens=[];let num='';for(let i=0;i<s.length;i++){const c=s[i];if((c>='0'&&c<='9')||c==='.'){num+=c;}else if(c==='-'&&(i===0||'+-*/'.includes(s[i-1]))){num+='-';}else{tokens.push(num);tokens.push(c);num='';}}if(num!=='')tokens.push(num);const vals=tokens.map(t=>'+-*/'.includes(t)?t:parseFloat(t));for(let i=0;i<vals.length;i++){if(vals[i]==='*'||vals[i]==='/'){const r=vals[i]==='*'?vals[i-1]*vals[i+1]:vals[i-1]/vals[i+1];vals.splice(i-1,3,r);i--;}}let r=vals[0];for(let i=1;i<vals.length;i+=2){if(vals[i]==='+')r+=vals[i+1];else if(vals[i]==='-')r-=vals[i+1];}return Math.round(r*10000000000)/10000000000;}
+function App(){const [display,setDisplay]=React.useState('0');const [formula,setFormula]=React.useState('');const [done,setDone]=React.useState(false);const clear=()=>{setDisplay('0');setFormula('');setDone(false);};const num=(d)=>{if(done){setDisplay(d);setFormula(d);setDone(false);return;}if(display==='0'&&d==='0')return;if(/[+\-*/]$/.test(formula)||formula===''){setDisplay(d);setFormula(formula+d);}else if(display==='0'){setDisplay(d);setFormula(formula.slice(0,-1)+d);}else{setDisplay(display+d);setFormula(formula+d);}};const dec=()=>{if(done){setDisplay('0.');setFormula('0.');setDone(false);return;}if(display.includes('.'))return;if(/[+\-*/]$/.test(formula)||formula===''){setDisplay('0.');setFormula(formula+'0.');}else{setDisplay(display+'.');setFormula(formula+'.');}};const op=(o)=>{if(formula===''&&o!=='-')return;if(done){setFormula(display+o);setDisplay(o);setDone(false);return;}if(/[+\-*/]$/.test(formula)){if(o==='-'&&!formula.endsWith('-')){setFormula(formula+'-');}else if(formula.endsWith('-')&&/[+*/]-$/.test(formula)){setFormula(formula.slice(0,-2)+o);}else{setFormula(formula.slice(0,-1)+o);}setDisplay(o);return;}setFormula(formula+o);setDisplay(o);};const eq=()=>{if(done||formula==='')return;const r=evaluate(formula);setDisplay(String(r));setFormula(String(r));setDone(true);};const btn=(id,label,fn)=>(<button key={id} id={id} onClick={fn}>{label}</button>);return(<div className="calc"><div id="display">{display}</div><div className="grid">{btn('clear','AC',clear)}{btn('divide','/',()=>op('/'))}{btn('multiply','x',()=>op('*'))}{btn('seven','7',()=>num('7'))}{btn('eight','8',()=>num('8'))}{btn('nine','9',()=>num('9'))}{btn('subtract','-',()=>op('-'))}{btn('four','4',()=>num('4'))}{btn('five','5',()=>num('5'))}{btn('six','6',()=>num('6'))}{btn('add','+',()=>op('+'))}{btn('one','1',()=>num('1'))}{btn('two','2',()=>num('2'))}{btn('three','3',()=>num('3'))}{btn('equals','=',eq)}{btn('zero','0',()=>num('0'))}{btn('decimal','.',dec)}</div></div>);}
+ReactDOM.render(<App/>,document.getElementById('root'));
+</script>
+<script src="https://cdn.freecodecamp.org/testable-projects-fcc/v1/bundle.js"></script>
+</body>
+</html>
