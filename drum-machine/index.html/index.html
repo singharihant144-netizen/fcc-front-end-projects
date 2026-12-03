@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Drum Machine</title>
+<style>body{margin:0;font-family:Arial,sans-serif;background:#8d8d8d;min-height:100vh;display:flex;align-items:center;justify-content:center}#drum-machine{background:#b3b3b3;border:4px solid #ffa500;padding:30px;text-align:center;width:600px;max-width:92vw}.pads{display:grid;grid-template-columns:repeat(3,100px);gap:10px;justify-content:center;margin:20px 0}.drum-pad{width:100px;height:80px;background:#808080;color:#000;font-weight:bold;display:flex;align-items:center;justify-content:center;cursor:pointer;border-radius:5px;box-shadow:2px 2px 4px #000}.drum-pad:active{background:#ffa500}#display{background:#808080;color:#fff;padding:10px;margin:10px auto;width:200px;min-height:20px}</style>
+<script crossorigin src="https://unpkg.com/react@17.0.2/umd/react.production.min.js"></script>
+<script crossorigin src="https://unpkg.com/react-dom@17.0.2/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel">
+const PADS=[{key:'Q',id:'Heater-1',src:'https://s3.amazonaws.com/freecodecamp/drums/Heater-1.mp3'},{key:'W',id:'Heater-2',src:'https://s3.amazonaws.com/freecodecamp/drums/Heater-2.mp3'},{key:'E',id:'Heater-3',src:'https://s3.amazonaws.com/freecodecamp/drums/Heater-3.mp3'},{key:'A',id:'Heater-4',src:'https://s3.amazonaws.com/freecodecamp/drums/Heater-4_1.mp3'},{key:'S',id:'Clap',src:'https://s3.amazonaws.com/freecodecamp/drums/Heater-6.mp3'},{key:'D',id:'Open-HH',src:'https://s3.amazonaws.com/freecodecamp/drums/Dsc_Oh.mp3'},{key:'Z',id:'Kick-n-Hat',src:'https://s3.amazonaws.com/freecodecamp/drums/Kick_n_Hat.mp3'},{key:'X',id:'Kick',src:'https://s3.amazonaws.com/freecodecamp/drums/RP4_KICK_1.mp3'},{key:'C',id:'Closed-HH',src:'https://s3.amazonaws.com/freecodecamp/drums/Cev_H2.mp3'}];
+function App(){const [display,setDisplay]=React.useState('');const play=(pad)=>{const a=document.getElementById(pad.key);if(a){a.currentTime=0;a.play().catch(()=>{});}setDisplay(pad.id);};React.useEffect(()=>{const h=(e)=>{const k=e.key.toUpperCase();const p=PADS.find(x=>x.key===k);if(p)play(p);};document.addEventListener('keydown',h);return()=>document.removeEventListener('keydown',h);},[]);return(<div id="drum-machine"><h1>Drum Machine</h1><div id="display">{display}</div><div className="pads">{PADS.map(p=>(<div key={p.key} className="drum-pad" id={p.id} onClick={()=>play(p)}>{p.key}<audio className="clip" id={p.key} src={p.src}></audio></div>))}</div></div>);}
+ReactDOM.render(<App/>,document.getElementById('root'));
+</script>
+<script src="https://cdn.freecodecamp.org/testable-projects-fcc/v1/bundle.js"></script>
+</body>
+</html>
