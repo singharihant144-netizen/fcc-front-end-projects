@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Drum Machine</title>
+<style>body{margin:0;font-family:Arial,sans-serif;background:#8d8d8d;min-height:100vh;display:flex;align-items:center;justify-content:center}#drum-machine{background:#b3b3b3;border:4px solid #ffa500;padding:30px;text-align:center;width:600px;max-width:92vw}.pads{display:grid;grid-template-columns:repeat(3,100px);gap:10px;justify-content:center;margin:20px 0}.drum-pad{width:100px;height:80px;background:#808080;color:#000;font-weight:bold;display:flex;align-items:center;justify-content:center;cursor:pointer;border-radius:5px;box-shadow:2px 2px 4px #000}.drum-pad:active{background:#ffa500}#display{background:#808080;color:#fff;padding:10px;margin:10px auto;width:200px;min-height:20px}</style>
+</head>
+<body>
+<div id="drum-machine"><h1>Drum Machine</h1><div id="display"></div><div class="pads">
+<div class="drum-pad" id="Heater-1">Q<audio class="clip" id="Q" src="https://s3.amazonaws.com/freecodecamp/drums/Heater-1.mp3"></audio></div>
+<div class="drum-pad" id="Heater-2">W<audio class="clip" id="W" src="https://s3.amazonaws.com/freecodecamp/drums/Heater-2.mp3"></audio></div>
+<div class="drum-pad" id="Heater-3">E<audio class="clip" id="E" src="https://s3.amazonaws.com/freecodecamp/drums/Heater-3.mp3"></audio></div>
+<div class="drum-pad" id="Heater-4">A<audio class="clip" id="A" src="https://s3.amazonaws.com/freecodecamp/drums/Heater-4_1.mp3"></audio></div>
+<div class="drum-pad" id="Clap">S<audio class="clip" id="S" src="https://s3.amazonaws.com/freecodecamp/drums/Heater-6.mp3"></audio></div>
+<div class="drum-pad" id="Open-HH">D<audio class="clip" id="D" src="https://s3.amazonaws.com/freecodecamp/drums/Dsc_Oh.mp3"></audio></div>
+<div class="drum-pad" id="Kick-n-Hat">Z<audio class="clip" id="Z" src="https://s3.amazonaws.com/freecodecamp/drums/Kick_n_Hat.mp3"></audio></div>
+<div class="drum-pad" id="Kick">X<audio class="clip" id="X" src="https://s3.amazonaws.com/freecodecamp/drums/RP4_KICK_1.mp3"></audio></div>
+<div class="drum-pad" id="Closed-HH">C<audio class="clip" id="C" src="https://s3.amazonaws.com/freecodecamp/drums/Cev_H2.mp3"></audio></div>
+</div></div>
+<script>
+function playPad(pad){var a=document.getElementById(pad.textContent.trim().charAt(0));if(a){a.currentTime=0;a.play().catch(function(){});}document.getElementById('display').textContent=pad.id;}
+var pads=document.querySelectorAll('.drum-pad');
+pads.forEach(function(p){p.addEventListener('click',function(){playPad(p);});});
+document.addEventListener('keydown',function(e){var k=e.key.toUpperCase();var pad=null;pads.forEach(function(p){if(p.textContent.trim().charAt(0)===k)pad=p;});if(pad)playPad(pad);});
+</script>
+<script src="https://cdn.freecodecamp.org/testable-projects-fcc/v1/bundle.js"></script>
+</body>
+</html>
