@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Markdown Previewer</title>
+<style>body{margin:0;font-family:Arial,sans-serif;background:#87b5b5;padding:20px;color:#222}h1{text-align:center}#editor{display:block;width:90%;max-width:700px;height:220px;margin:10px auto;padding:12px;font-size:15px}#preview{width:90%;max-width:800px;margin:20px auto;background:#c0d8d8;padding:20px;border:1px solid #333;min-height:200px}#preview img{max-width:100%}#preview code{background:#eee;padding:2px 4px}#preview pre{background:#eee;padding:10px;overflow:auto}</style>
+<script crossorigin src="https://unpkg.com/react@17.0.2/umd/react.production.min.js"></script>
+<script crossorigin src="https://unpkg.com/react-dom@17.0.2/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/marked@4.3.0/marked.min.js"></script>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel">
+const DEFAULT=["# Markdown Previewer","","## A Sub-heading","","[freeCodeCamp](https://www.freecodecamp.org)","","Here is some `inline code`.","","```","function hello(){ return 'world'; }","```","","- List item one","- List item two",""," > A blockquote","","![React logo](https://upload.wikimedia.org/wikipedia/commons/a/a7/React-icon.svg)","","**Bold text** and normal text.",""].join("\n");
+function App(){const [text,setText]=React.useState(DEFAULT);return(<div><h1>Markdown Previewer</h1><textarea id="editor" value={text} onChange={e=>setText(e.target.value)}></textarea><div id="preview" dangerouslySetInnerHTML={{__html:marked.parse(text,{breaks:true})}}></div></div>);}
+ReactDOM.render(<App/>,document.getElementById('root'));
+</script>
+<script src="https://cdn.freecodecamp.org/testable-projects-fcc/v1/bundle.js"></script>
+</body>
+</html>
