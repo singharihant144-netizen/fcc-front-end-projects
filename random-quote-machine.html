@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Random Quote Machine</title>
+<style>body{margin:0;font-family:Arial,sans-serif;background:#2c7a7b;min-height:100vh;display:flex;align-items:center;justify-content:center;color:#333}#quote-box{background:#fff;width:550px;max-width:90vw;margin:0 auto;padding:40px;border-radius:8px;box-shadow:0 10px 30px rgba(0,0,0,.2)}#text{font-size:1.6em;text-align:center;line-height:1.4}#author{text-align:right;font-size:1.1em;margin:15px 0 25px}.buttons{display:flex;justify-content:space-between;align-items:center}#new-quote{background:#2c7a7b;color:#fff;border:none;padding:10px 18px;border-radius:4px;cursor:pointer;font-size:1em}#tweet-quote{background:#2c7a7b;color:#fff;padding:10px 14px;border-radius:4px;text-decoration:none}</style>
+</head>
+<body>
+<div id="quote-box"><div id="text"></div><div id="author"></div><div class="buttons"><a id="tweet-quote" target="_blank" rel="noreferrer" href="https://twitter.com/intent/tweet">Tweet</a><button id="new-quote">New quote</button></div></div>
+<script>
+var QUOTES=[{text:"The only way to do great work is to love what you do.",author:"Steve Jobs"},{text:"Life is what happens when you are busy making other plans.",author:"John Lennon"},{text:"The future belongs to those who believe in the beauty of their dreams.",author:"Eleanor Roosevelt"},{text:"It does not matter how slowly you go as long as you do not stop.",author:"Confucius"},{text:"Everything you have ever wanted is on the other side of fear.",author:"George Addair"},{text:"Success is not final, failure is not fatal: it is the courage to continue that counts.",author:"Winston Churchill"},{text:"Believe you can and you are halfway there.",author:"Theodore Roosevelt"},{text:"The best way to predict the future is to invent it.",author:"Alan Kay"},{text:"Do not wait to strike till the iron is hot; but make it hot by striking.",author:"William Butler Yeats"},{text:"Whether you think you can or you think you cannot, you are right.",author:"Henry Ford"}];
+var current=QUOTES[0];
+function show(q){current=q;document.getElementById('text').textContent='"'+q.text+'"';document.getElementById('author').textContent='- '+q.author;document.getElementById('tweet-quote').href='https://twitter.com/intent/tweet?hashtags=quotes&related=freecodecamp&text='+encodeURIComponent('"'+q.text+'" '+q.author);}
+function next(){var q;do{q=QUOTES[Math.floor(Math.random()*QUOTES.length)];}while(q.text===current.text);show(q);}
+document.getElementById('new-quote').addEventListener('click',next);
+show(QUOTES[Math.floor(Math.random()*QUOTES.length)]);
+</script>
+<script src="https://cdn.freecodecamp.org/testable-projects-fcc/v1/bundle.js"></script>
+</body>
+</html>
